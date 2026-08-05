@@ -15,7 +15,7 @@ function addTask(title, desc, column) {
   div.innerHTML = `
   <h2>${title}</h2>
   <p>${desc}</p>
-  <button>Delete</button>
+  <button> 🗑 Delete</button>
   `;
   column.appendChild(div);
 
@@ -123,4 +123,23 @@ addTaskButton.addEventListener("click", () => {
 
   document.querySelector("#task-title-input").value = "";
   document.querySelector("#task-desc-input").value = "";
+});
+
+const searchInput = document.querySelector("#search-task");
+
+searchInput.addEventListener("keyup", () => {
+  const searchText = searchInput.value.toLowerCase();
+
+  const allTasks = document.querySelectorAll(".Task");
+
+  allTasks.forEach((task) => {
+    const title = task.querySelector("h2").innerText.toLowerCase();
+    const desc = task.querySelector("p").innerText.toLowerCase();
+
+    if (title.includes(searchText) || desc.includes(searchText)) {
+      task.style.display = "flex";
+    } else {
+      task.style.display = "none";
+    }
+  });
 });
